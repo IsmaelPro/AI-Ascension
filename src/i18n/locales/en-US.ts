@@ -52,6 +52,11 @@ const enUS = {
     missions: 'missions',
     xp: 'XP',
   },
+  scale: {
+    label: 'World Scale',
+    unit: 'leagues',
+    description: '1 league ≈ 1 learning module',
+  },
   notFound: {
     title: 'Unknown Region',
     description: 'You got lost on the map. This land has not been discovered yet.',

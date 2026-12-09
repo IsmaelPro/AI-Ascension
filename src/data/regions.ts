@@ -11,7 +11,7 @@ export const regions: Region[] = [
     order: 1,
     requiredRegions: [],
     color: 'forest',
-    position: { x: 16, y: 68 },   // floresta — canto inferior esquerdo
+    position: { x: 20, y: 56 },   // pergaminho na floresta — centro esquerda
   },
   {
     id: 'fortress',
@@ -23,7 +23,7 @@ export const regions: Region[] = [
     order: 2,
     requiredRegions: ['village'],
     color: 'mystic',
-    position: { x: 37, y: 32 },   // montanhas geladas — topo centro-esquerda
+    position: { x: 27, y: 33 },   // pergaminho nas montanhas geladas — topo esquerda
   },
   {
     id: 'tower',
@@ -35,7 +35,7 @@ export const regions: Region[] = [
     order: 3,
     requiredRegions: ['fortress'],
     color: 'parchment',
-    position: { x: 62, y: 28 },   // deserto — topo centro-direita
+    position: { x: 65, y: 27 },   // pergaminho no deserto — topo direita
   },
   {
     id: 'battlefield',
@@ -47,19 +47,7 @@ export const regions: Region[] = [
     order: 4,
     requiredRegions: ['tower'],
     color: 'parchment',
-    position: { x: 77, y: 58 },   // vulcão — centro direita
-  },
-  {
-    id: 'city',
-    translationKey: 'map.regions.city',
-    icon: '🌆',
-    status: 'locked',
-    xpReward: 1000,
-    missionCount: 12,
-    order: 5,
-    requiredRegions: ['battlefield'],
-    color: 'mystic',
-    position: { x: 61, y: 75 },   // cidade futurista — baixo centro
+    position: { x: 67, y: 49 },   // pergaminho no vulcão — centro direita
   },
   {
     id: 'sanctuary',
@@ -68,9 +56,21 @@ export const regions: Region[] = [
     status: 'locked',
     xpReward: 1200,
     missionCount: 10,
-    order: 6,
+    order: 5,
     requiredRegions: ['city'],
     color: 'mystic',
-    position: { x: 39, y: 75 },   // cosmos — baixo centro-esquerda
+    position: { x: 37, y: 74 },   // pergaminho no cosmos — baixo centro-esquerda
+  },
+  {
+    id: 'city',
+    translationKey: 'map.regions.city',
+    icon: '🌆',
+    status: 'locked',
+    xpReward: 1000,
+    missionCount: 12,
+    order: 6,
+    requiredRegions: ['battlefield'],
+    color: 'mystic',
+    position: { x: 71, y: 73 },   // pergaminho na cidade — baixo direita
   },
 ]

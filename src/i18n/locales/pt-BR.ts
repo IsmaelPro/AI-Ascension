@@ -52,6 +52,11 @@ const ptBR = {
     missions: 'missões',
     xp: 'XP',
   },
+  scale: {
+    label: 'Escala do Mundo',
+    unit: 'léguas',
+    description: '1 légua ≈ 1 módulo de aprendizado',
+  },
   notFound: {
     title: 'Região desconhecida',
     description: 'Você se perdeu no mapa. Esta terra ainda não foi descoberta.',

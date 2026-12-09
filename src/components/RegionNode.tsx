@@ -7,23 +7,16 @@ interface Props {
   region: Region
 }
 
-const ringColor: Record<Region['status'], string> = {
-  unlocked:      'ring-forest-500 shadow-[0_0_18px_rgba(34,197,94,0.45)]',
-  'in-progress': 'ring-mystic-500 shadow-[0_0_18px_rgba(79,99,247,0.5)]',
-  completed:     'ring-parchment-300 shadow-[0_0_12px_rgba(253,244,208,0.3)]',
-  locked:        'ring-[#3a3020] opacity-50',
+const statusStyle: Record<Region['status'], string> = {
+  unlocked:      'text-amber-800 hover:text-amber-900 cursor-pointer',
+  'in-progress': 'text-blue-800  hover:text-blue-900  cursor-pointer',
+  completed:     'text-green-800 hover:text-green-900 cursor-pointer',
+  locked:        'text-stone-400 cursor-not-allowed opacity-70',
 }
 
-const bgColor: Record<Region['status'], string> = {
-  unlocked:      'bg-[#0f1f0f]',
-  'in-progress': 'bg-[#0f0f1f]',
-  completed:     'bg-[#1f1a0f]',
-  locked:        'bg-[#0a0905]',
-}
-
-const pulseClass: Record<Region['status'], string> = {
-  unlocked:      'animate-pulse',
-  'in-progress': 'animate-pulse',
+const glowStyle: Record<Region['status'], string> = {
+  unlocked:      'drop-shadow-[0_0_6px_rgba(34,197,94,0.9)]',
+  'in-progress': 'drop-shadow-[0_0_6px_rgba(79,99,247,0.9)]',
   completed:     '',
   locked:        '',
 }
@@ -38,77 +31,46 @@ export default function RegionNode({ region }: Props) {
     <div
       className="absolute"
       style={{
-        left: `${region.position.x}%`,
-        top:  `${region.position.y}%`,
+        left:      `${region.position.x}%`,
+        top:       `${region.position.y}%`,
         transform: 'translate(-50%, -50%)',
-        zIndex: hovered ? 40 : 10,
+        zIndex:    hovered ? 40 : 10,
       }}
     >
       <button
         disabled={!isClickable}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
+        onFocus={()    => setHovered(true)}
+        onBlur={()     => setHovered(false)}
         aria-label={t(`${region.translationKey}.name`)}
         className={`
-          relative flex flex-col items-center gap-1.5
-          transition-transform duration-200 outline-none
-          ${isClickable ? 'cursor-pointer hover:scale-110 focus:scale-110' : 'cursor-not-allowed'}
+          relative flex items-center justify-center gap-1
+          font-display font-bold tracking-wide
+          transition-all duration-150 outline-none
+          select-none whitespace-nowrap
+          ${statusStyle[region.status]}
+          ${isClickable ? `hover:scale-105 ${glowStyle[region.status]}` : ''}
         `}
+        style={{ fontSize: 'clamp(9px, 1.1vw, 13px)' }}
       >
-        {/* Outer glow ring — only for active */}
-        {(region.status === 'unlocked' || region.status === 'in-progress') && (
-          <span className={`
-            absolute inset-0 rounded-full ring-2 ring-offset-0
-            ${pulseClass[region.status]}
-            ${ringColor[region.status]}
-            w-16 h-16 -top-0.5
-          `} />
-        )}
+        {/* Lock icon for locked regions, otherwise just the name */}
+        {region.status === 'locked'
+          ? <span className="text-[0.9em]">🔒 {t(`${region.translationKey}.name`)}</span>
+          : <span>{t(`${region.translationKey}.name`)}</span>
+        }
 
-        {/* Hexagon-shaped territory marker */}
-        <div className={`
-          relative w-16 h-16 flex items-center justify-center
-          rounded-full ring-2 ring-offset-2 ring-offset-transparent
-          transition-all duration-200
-          ${ringColor[region.status]}
-          ${bgColor[region.status]}
-        `}>
-          {/* Inner decorative ring */}
-          <div className="absolute inset-1.5 rounded-full border border-[#6b5020] opacity-40" />
-
-          {/* Icon */}
-          <span className="text-2xl relative z-10 select-none">
-            {region.status === 'locked' ? '🔒' : region.icon}
-          </span>
-        </div>
-
-        {/* Region name */}
-        <span className={`
-          text-[11px] font-medium text-center leading-tight
-          max-w-[90px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]
-          font-display
-          ${region.status === 'locked'
-            ? 'text-parchment-700'
-            : 'text-parchment-200'}
-        `}>
-          {t(`${region.translationKey}.name`)}
-        </span>
-
-        {/* Mission count badge */}
-        {region.status !== 'locked' && (
+        {/* Green pulse dot for unlocked */}
+        {region.status === 'unlocked' && (
           <span className="
-            text-[10px] text-parchment-500
-            bg-[#1a1407] border border-[#3a2a10]
-            px-1.5 py-0.5 rounded-full
-          ">
-            {region.missionCount} {t('common.missions')}
-          </span>
+            absolute -top-1.5 -right-1.5
+            w-2 h-2 rounded-full bg-green-400 animate-pulse
+            shadow-[0_0_5px_rgba(34,197,94,1)]
+          " />
         )}
       </button>
 
-      {/* Tooltip */}
+      {/* Tooltip above */}
       {hovered && isClickable && (
         <RegionTooltip region={region} />
       )}
