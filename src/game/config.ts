@@ -3,10 +3,7 @@ import { BootScene } from './scenes/BootScene'
 import { CharSelectScene } from './scenes/CharSelectScene'
 import { VillageScene } from './scenes/VillageScene'
 import { BattleScene } from './scenes/BattleScene'
-
-export const GAME_WIDTH  = 800
-export const GAME_HEIGHT = 600
-export const TILE_SIZE   = 32
+import { GAME_WIDTH, GAME_HEIGHT } from './constants'
 
 export function createConfig(parent: HTMLElement): Phaser.Types.Core.GameConfig {
   return {

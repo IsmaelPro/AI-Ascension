@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { GAME_WIDTH, GAME_HEIGHT } from '../config'
+import { GAME_WIDTH, GAME_HEIGHT } from '../constants'
 import { villageQuestions, type Question } from '../data/questions'
 
 interface BattleData {

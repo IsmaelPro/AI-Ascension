@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { GAME_WIDTH, GAME_HEIGHT, TILE_SIZE } from '../config'
+import { GAME_WIDTH, GAME_HEIGHT, TILE_SIZE } from '../constants'
 import { Player } from '../objects/Player'
 import { NPC } from '../objects/NPC'
 import { selectedChar } from './CharSelectScene'
