@@ -11,7 +11,8 @@ export const regions: Region[] = [
     order: 1,
     requiredRegions: [],
     color: 'forest',
-    position: { x: 20, y: 56 },   // pergaminho na floresta — centro esquerda
+    // floresta com casas e árvores grandes — centro esquerda
+    position: { x: 20, y: 60 },
   },
   {
     id: 'fortress',
@@ -23,7 +24,8 @@ export const regions: Region[] = [
     order: 2,
     requiredRegions: ['village'],
     color: 'mystic',
-    position: { x: 27, y: 33 },   // pergaminho nas montanhas geladas — topo esquerda
+    // castelo nas montanhas geladas com aurora — topo esquerda
+    position: { x: 18, y: 30 },
   },
   {
     id: 'tower',
@@ -35,7 +37,8 @@ export const regions: Region[] = [
     order: 3,
     requiredRegions: ['fortress'],
     color: 'parchment',
-    position: { x: 65, y: 27 },   // pergaminho no deserto — topo direita
+    // deserto com pirâmides e oásis — topo direita
+    position: { x: 68, y: 20 },
   },
   {
     id: 'battlefield',
@@ -47,7 +50,8 @@ export const regions: Region[] = [
     order: 4,
     requiredRegions: ['tower'],
     color: 'parchment',
-    position: { x: 67, y: 49 },   // pergaminho no vulcão — centro direita
+    // vulcão em erupção — centro direita
+    position: { x: 73, y: 44 },
   },
   {
     id: 'sanctuary',
@@ -59,7 +63,8 @@ export const regions: Region[] = [
     order: 5,
     requiredRegions: ['city'],
     color: 'mystic',
-    position: { x: 37, y: 74 },   // pergaminho no cosmos — baixo centro-esquerda
+    // cosmos com observatório e planeta — baixo esquerda
+    position: { x: 28, y: 80 },
   },
   {
     id: 'city',
@@ -71,6 +76,7 @@ export const regions: Region[] = [
     order: 6,
     requiredRegions: ['battlefield'],
     color: 'mystic',
-    position: { x: 71, y: 73 },   // pergaminho na cidade — baixo direita
+    // cidade futurista neon — baixo direita
+    position: { x: 73, y: 72 },
   },
 ]

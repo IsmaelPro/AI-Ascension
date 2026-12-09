@@ -1,13 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { regions } from '@/data/regions'
 import RegionNode from '@/components/RegionNode'
-import MapScale from '@/components/MapScale'
 
 export default function MapPage() {
   const { t } = useTranslation()
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
       {/* Header */}
       <div className="text-center mb-6">
@@ -19,12 +18,11 @@ export default function MapPage() {
         </p>
       </div>
 
-      {/* Map container — aspect ratio 1448×1086 ≈ 75.0% */}
+      {/* Map container — image is 1254×1254, aspect ratio 1:1 */}
       <div
         className="relative w-full rounded-xl overflow-hidden shadow-2xl"
-        style={{ paddingTop: '75%' }}
+        style={{ paddingTop: '100%' }}
       >
-        {/* Map image */}
         <img
           src="/assets/world-map.png"
           alt={t('map.title')}
@@ -32,13 +30,9 @@ export default function MapPage() {
           draggable={false}
         />
 
-        {/* Region nodes — positioned over each scroll label in the image */}
         {regions.map(region => (
           <RegionNode key={region.id} region={region} />
         ))}
-
-        {/* Scale block — bottom-right scroll in the image */}
-        <MapScale />
       </div>
 
       {/* Legend */}

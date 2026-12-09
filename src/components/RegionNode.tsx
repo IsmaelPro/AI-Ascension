@@ -2,23 +2,24 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Region } from '@/types'
 import RegionTooltip from './RegionTooltip'
+import ScrollLabel from './ScrollLabel'
 
 interface Props {
   region: Region
 }
 
-const statusStyle: Record<Region['status'], string> = {
-  unlocked:      'text-amber-800 hover:text-amber-900 cursor-pointer',
-  'in-progress': 'text-blue-800  hover:text-blue-900  cursor-pointer',
-  completed:     'text-green-800 hover:text-green-900 cursor-pointer',
-  locked:        'text-stone-400 cursor-not-allowed opacity-70',
+const textColor: Record<Region['status'], string> = {
+  unlocked:      'text-amber-900',
+  'in-progress': 'text-blue-900',
+  completed:     'text-green-900',
+  locked:        'text-stone-500',
 }
 
-const glowStyle: Record<Region['status'], string> = {
-  unlocked:      'drop-shadow-[0_0_6px_rgba(34,197,94,0.9)]',
-  'in-progress': 'drop-shadow-[0_0_6px_rgba(79,99,247,0.9)]',
+const glowClass: Record<Region['status'], string> = {
+  unlocked:      'drop-shadow-[0_0_8px_rgba(34,197,94,0.9)]',
+  'in-progress': 'drop-shadow-[0_0_8px_rgba(99,102,241,0.9)]',
   completed:     '',
-  locked:        '',
+  locked:        'opacity-60 grayscale',
 }
 
 export default function RegionNode({ region }: Props) {
@@ -26,6 +27,7 @@ export default function RegionNode({ region }: Props) {
   const [hovered, setHovered] = useState(false)
 
   const isClickable = region.status !== 'locked'
+  const name = t(`${region.translationKey}.name`)
 
   return (
     <div
@@ -43,34 +45,35 @@ export default function RegionNode({ region }: Props) {
         onMouseLeave={() => setHovered(false)}
         onFocus={()    => setHovered(true)}
         onBlur={()     => setHovered(false)}
-        aria-label={t(`${region.translationKey}.name`)}
+        aria-label={name}
         className={`
-          relative flex items-center justify-center gap-1
-          font-display font-bold tracking-wide
-          transition-all duration-150 outline-none
-          select-none whitespace-nowrap
-          ${statusStyle[region.status]}
-          ${isClickable ? `hover:scale-105 ${glowStyle[region.status]}` : ''}
+          relative outline-none transition-transform duration-150
+          ${isClickable ? 'cursor-pointer hover:scale-105' : 'cursor-not-allowed'}
+          ${glowClass[region.status]}
         `}
-        style={{ fontSize: 'clamp(9px, 1.1vw, 13px)' }}
       >
-        {/* Lock icon for locked regions, otherwise just the name */}
-        {region.status === 'locked'
-          ? <span className="text-[0.9em]">🔒 {t(`${region.translationKey}.name`)}</span>
-          : <span>{t(`${region.translationKey}.name`)}</span>
-        }
+        <ScrollLabel>
+          <span
+            className={`
+              font-display font-bold text-center leading-tight
+              ${textColor[region.status]}
+            `}
+            style={{ fontSize: 'clamp(8px, 1vw, 13px)' }}
+          >
+            {region.status === 'locked' ? `🔒 ${name}` : name}
+          </span>
+        </ScrollLabel>
 
-        {/* Green pulse dot for unlocked */}
+        {/* Pulse dot for unlocked */}
         {region.status === 'unlocked' && (
           <span className="
-            absolute -top-1.5 -right-1.5
-            w-2 h-2 rounded-full bg-green-400 animate-pulse
-            shadow-[0_0_5px_rgba(34,197,94,1)]
+            absolute -top-1 -right-1 z-20
+            w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse
+            shadow-[0_0_6px_rgba(34,197,94,1)]
           " />
         )}
       </button>
 
-      {/* Tooltip above */}
       {hovered && isClickable && (
         <RegionTooltip region={region} />
       )}
