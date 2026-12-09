@@ -1,8 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import type { Region } from '@/types'
 import RegionTooltip from './RegionTooltip'
 import ScrollLabel from './ScrollLabel'
+
+const regionRoutes: Record<string, string> = {
+  village: '/region/village',
+}
 
 interface Props {
   region: Region
@@ -24,10 +29,16 @@ const glowClass: Record<Region['status'], string> = {
 
 export default function RegionNode({ region }: Props) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [hovered, setHovered] = useState(false)
 
   const isClickable = region.status !== 'locked'
   const name = t(`${region.translationKey}.name`)
+
+  function handleClick() {
+    const route = regionRoutes[region.id]
+    if (route) navigate(route)
+  }
 
   return (
     <div
@@ -45,6 +56,7 @@ export default function RegionNode({ region }: Props) {
         onMouseLeave={() => setHovered(false)}
         onFocus={()    => setHovered(true)}
         onBlur={()     => setHovered(false)}
+        onClick={handleClick}
         aria-label={name}
         className={`
           relative outline-none transition-transform duration-150
