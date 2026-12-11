@@ -6,7 +6,10 @@ export default function VillagePage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const handleExit = () => navigate('/')
+    const handleExit = () => {
+      window.dispatchEvent(new Event('focus')) // força MapPage a reler o store
+      navigate('/')
+    }
     window.addEventListener('rpg:exit', handleExit)
     return () => window.removeEventListener('rpg:exit', handleExit)
   }, [navigate])

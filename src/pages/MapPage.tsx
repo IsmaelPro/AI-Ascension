@@ -1,9 +1,23 @@
 import { useTranslation } from 'react-i18next'
+import { useEffect, useState } from 'react'
 import { regions } from '@/data/regions'
 import RegionNode from '@/components/RegionNode'
+import { loadStore, type RegionStatus } from '@/store/playerStore'
 
 export default function MapPage() {
   const { t } = useTranslation()
+  const [regionStatuses, setRegionStatuses] = useState<Record<string, RegionStatus>>({})
+
+  // Read status from store on mount and whenever page gains focus
+  useEffect(() => {
+    function refresh() {
+      const store = loadStore()
+      setRegionStatuses({ ...store.regionStatus })
+    }
+    refresh()
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [])
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -31,7 +45,11 @@ export default function MapPage() {
         />
 
         {regions.map(region => (
-          <RegionNode key={region.id} region={region} />
+          <RegionNode
+            key={region.id}
+            region={region}
+            liveStatus={regionStatuses[region.id]}
+          />
         ))}
       </div>
 

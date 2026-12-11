@@ -4,6 +4,7 @@ import { Player } from '../objects/Player'
 import { NPC } from '../objects/NPC'
 import { selectedChar } from './CharSelectScene'
 import { dialogues } from '../data/dialogues'
+import { setRegionStatus } from '../../store/playerStore'
 
 const T = TILE_SIZE  // 32
 
@@ -76,6 +77,8 @@ export class VillageScene extends Phaser.Scene {
   }
 
   create() {
+    // Mark region as in-progress when player enters
+    setRegionStatus('village', 'in-progress')
     // ── Tilemap ───────────────────────────────────
     this.obstacles = this.physics.add.staticGroup()
 
@@ -246,13 +249,14 @@ export class VillageScene extends Phaser.Scene {
       return
     }
 
-    // Find closest unlocked NPC in range
+    // Find closest NPC in range — always interactable
     let closest: NPC | null = null
     let minDist = 70
 
-    this.npcs.forEach((npc, i) => {
+    this.npcs.forEach((npc, _i) => {
       const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, npc.x, npc.y)
-      if (dist < minDist && this.isNPCUnlocked(i) && !npc.questDone) {
+      // Locked NPCs (not yet reached in progression) are still talkable but give a hint
+      if (dist < minDist) {
         minDist = dist
         closest = npc
       }
@@ -304,25 +308,29 @@ export class VillageScene extends Phaser.Scene {
     this.continueHint.setVisible(false)
 
     if (this.currentNPC) {
+      const idx = this.npcs.indexOf(this.currentNPC)
+      const isFirstTime = !this.npcsDone.has(this.currentNPC.npcId)
+
+      // Always mark as talked (hides the !)
       this.currentNPC.markTalked()
 
-      // Check if all NPCs are done — if so, unlock the last NPC's quest marks done
-      this.npcsDone.add(this.currentNPC.npcId)
-      this.currentNPC.markDone()
+      if (isFirstTime) {
+        // First time: register progress and unlock next NPC
+        this.npcsDone.add(this.currentNPC.npcId)
+        this.currentNPC.markDone()
 
-      // Unlock next NPC quest icon
-      const idx = this.npcs.indexOf(this.currentNPC)
-      if (idx + 1 < this.npcs.length) {
-        this.npcs[idx + 1].showQuestIcon()
-      }
+        if (idx + 1 < this.npcs.length) {
+          this.npcs[idx + 1].showQuestIcon()
+        }
 
-      // All 4 done → unlock portal
-      if (this.npcsDone.size >= 4 && !this.portalUnlocked) {
-        this.unlockPortal()
+        if (this.npcsDone.size >= 4 && !this.portalUnlocked) {
+          this.unlockPortal()
+        }
+
+        this.hudText.setText(this.hudMessage())
       }
 
       this.currentNPC = null
-      this.hudText.setText(this.hudMessage())
     }
   }
 

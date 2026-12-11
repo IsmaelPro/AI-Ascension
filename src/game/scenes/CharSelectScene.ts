@@ -1,12 +1,10 @@
 import Phaser from 'phaser'
 import { GAME_WIDTH, GAME_HEIGHT } from '../constants'
+import { getChar, saveChar, setRegionStatus, type CharData } from '../../store/playerStore'
 
-export interface CharData {
-  name: string
-  gender: 'male' | 'female'
-}
+export type { CharData }
 
-// Stored globally so VillageScene can read it
+// Runtime cache so scenes don't need to call localStorage every frame
 export let selectedChar: CharData = { name: 'Herói', gender: 'male' }
 
 export class CharSelectScene extends Phaser.Scene {
@@ -22,6 +20,14 @@ export class CharSelectScene extends Phaser.Scene {
   }
 
   create() {
+    // If character already exists, skip selection
+    const existing = getChar()
+    if (existing) {
+      selectedChar = existing
+      this.scene.start('VillageScene')
+      return
+    }
+
     const W = GAME_WIDTH
     const H = GAME_HEIGHT
 
@@ -173,6 +179,8 @@ export class CharSelectScene extends Phaser.Scene {
   private startGame() {
     const name = this.nameInput.value.trim() || 'Herói'
     selectedChar = { name, gender: this.selectedGender }
+    saveChar(selectedChar)
+    setRegionStatus('village', 'in-progress')
     document.body.removeChild(this.nameInput)
     this.scene.start('VillageScene')
   }

@@ -1,6 +1,7 @@
 import Phaser from 'phaser'
 import { GAME_WIDTH, GAME_HEIGHT } from '../constants'
 import { villageQuestions, type Question } from '../data/questions'
+import { getRegionStatus, setRegionStatus, addXP } from '../../store/playerStore'
 
 interface BattleData {
   regionId:   string
@@ -314,6 +315,14 @@ export class BattleScene extends Phaser.Scene {
     const W = GAME_WIDTH
     const H = GAME_HEIGHT
 
+    const wasCompleted = getRegionStatus(this.data_.regionId) === 'completed'
+
+    if (victory) {
+      setRegionStatus(this.data_.regionId, 'completed')
+      // Only award XP on first completion
+      if (!wasCompleted) addXP(500)
+    }
+
     // Overlay
     this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.75).setDepth(30)
 
@@ -327,7 +336,7 @@ export class BattleScene extends Phaser.Scene {
         strokeThickness: 6,
       }).setOrigin(0.5).setDepth(31)
 
-      this.add.text(W / 2, H / 2, `Acertos: ${this.score}/${this.questions.length}\n+500 XP`, {
+      this.add.text(W / 2, H / 2, `Acertos: ${this.score}/${this.questions.length}${!wasCompleted ? '\n+500 XP' : '\n(XP já conquistado)'}`, {
         fontFamily: 'Georgia, serif',
         fontSize: '22px',
         color: '#e0d4a0',
